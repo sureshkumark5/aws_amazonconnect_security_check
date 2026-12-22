@@ -1,0 +1,8 @@
+flowchart LR
+  Member --> Widget[Chat widget]
+  Widget --> API[API Gateway]
+  API --> Token[Chat token Lambda]
+  Token --> Connect[Amazon Connect us-east-1]
+  Connect --> Resolver[Queue resolver Lambda]
+  Resolver --> DDB[(DynamoDB)]
+  Connect --> Agents

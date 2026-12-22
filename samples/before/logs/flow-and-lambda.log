@@ -1,0 +1,9 @@
+{"ContactId":"11111111-aaaa-4bbb-8ccc-000000000001","ContactFlowName":"master-chat-flow","ContactFlowModuleType":"InvokeExternalResource","Timestamp":"2026-12-14T14:02:11.104Z","Parameters":{"FunctionArn":"queue-resolver","TimeLimit":"8000"},"Results":"The Lambda Function Returned An Error."}
+{"ContactId":"11111111-aaaa-4bbb-8ccc-000000000002","ContactFlowName":"master-chat-flow","ContactFlowModuleType":"SetAttributes","Timestamp":"2026-12-14T14:02:15.310Z","Parameters":{"Key":"dateOfBirth"},"ExternalResults":{"dob":"1970-01-01","memberId":"SAMPLE-0001"}}
+2026-12-14T14:03:01.001Z 7f1 Task timed out after 8.01 seconds
+2026-12-14T14:03:44.219Z 7f2 Task timed out after 8.01 seconds
+REPORT RequestId: 7f1	Duration: 8010.22 ms	Billed Duration: 8000 ms	Memory Size: 128 MB	Max Memory Used: 121 MB	Init Duration: 1840.11 ms
+REPORT RequestId: 7f3	Duration: 3120.52 ms	Billed Duration: 3121 ms	Memory Size: 128 MB	Max Memory Used: 98 MB
+REPORT RequestId: 7f4	Duration: 2904.90 ms	Billed Duration: 2905 ms	Memory Size: 128 MB	Max Memory Used: 97 MB
+2026-12-14T14:05:12.771Z 7f5 ERROR ThrottlingException: Rate exceeded calling GetCurrentMetricData
+2026-12-14T14:05:12.902Z 7f6 ERROR ThrottlingException: Rate exceeded calling GetCurrentMetricData

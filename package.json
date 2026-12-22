@@ -1,0 +1,16 @@
+{
+  "name": "amazon-connect-security-check",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reviews Amazon Connect flows, Lambda, Terraform, widget code and logs against AWS and industry standards",
+  "bin": { "connect-check": "cli/scan.mjs" },
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test",
+    "samples": "node scripts/make-sample-flows.mjs && node scripts/build-samples.mjs",
+    "docs": "node scripts/build-docs.mjs",
+    "scan": "node cli/scan.mjs",
+    "start": "python3 -m http.server 8080"
+  }
+}

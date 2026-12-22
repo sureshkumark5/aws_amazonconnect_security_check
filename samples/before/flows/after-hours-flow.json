@@ -1,0 +1,85 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "closed",
+  "Metadata": {
+    "name": "after-hours-flow"
+  },
+  "Actions": [
+    {
+      "Identifier": "closed",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "We are closed now."
+      },
+      "Transitions": {
+        "NextAction": "get-config",
+        "Errors": [
+          {
+            "NextAction": "end",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "get-config",
+      "Type": "InvokeLambdaFunction",
+      "Parameters": {
+        "LambdaFunctionARN": "arn:aws:lambda:us-east-1:111122223333:function:queue-resolver",
+        "InvocationTimeLimitSeconds": "8",
+        "ResponseValidation": {
+          "ResponseType": "STRING_MAP"
+        }
+      },
+      "Transitions": {
+        "NextAction": "offer",
+        "Errors": [
+          {
+            "NextAction": "end",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "offer",
+      "Type": "GetParticipantInput",
+      "Parameters": {
+        "Text": "Reply 1 to leave a message.",
+        "StoreInput": "False",
+        "InputTimeLimitSeconds": "60"
+      },
+      "Transitions": {
+        "NextAction": "end",
+        "Errors": [
+          {
+            "NextAction": "end",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": [
+          {
+            "NextAction": "end",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "1"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "end",
+      "Type": "DisconnectParticipant",
+      "Parameters": {},
+      "Transitions": {
+        "Errors": [],
+        "Conditions": []
+      }
+    }
+  ]
+}

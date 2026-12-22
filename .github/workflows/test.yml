@@ -1,0 +1,17 @@
+name: Test
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: npm test
+      - name: Generated files are up to date
+        run: npm run samples && npm run docs && git diff --exit-code
+      - name: The fixed sample passes the gate
+        run: node cli/scan.mjs samples/after --fail-on low

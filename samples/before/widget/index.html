@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Harbor Health chat</title>
+  <script src="https://cdn.example.com/chat-helpers.js"></script>
+</head>
+<body>
+  <div id="messages"></div>
+  <script>
+    (function (w, d, x, id) {
+      var s = d.createElement('script');
+      s.src = 'https://harbor-health.my.connect.aws/connectwidget/static/amazon-connect-chat-interface-client.js';
+      s.async = 1; s.id = id; d.getElementsByTagName('head')[0].appendChild(s);
+      w[x] = w[x] || function () { (w[x].ac = w[x].ac || []).push(arguments); };
+    })(window, document, 'amazon_connect', 'widget-id');
+    amazon_connect('styles', { iconType: 'CHAT' });
+    amazon_connect('snippetId', 'sample-snippet');
+  </script>
+  <script src="chat.js"></script>
+</body>
+</html>

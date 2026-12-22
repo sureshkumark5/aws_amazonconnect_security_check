@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The policy below blocks every network request from this page's code, so scanned files cannot leave the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Connect security check</title>
+<meta name="claude:search" content="A code review tool for Amazon Connect projects. People drop in contact flows, Terraform, Lambda code, chat widget code and logs, and get a release verdict, findings with fixes, a flow map that shows what happens when a block fails, an architecture checklist and a list of newer AWS approaches. Dark plum page with bar charts. Similar to a linter or a static analysis dashboard.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="app/app.css">
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="name" href="#overview">Connect security check</a>
+    <div class="acts">
+      <button id="btn-export" class="quiet" aria-haspopup="menu" aria-expanded="false">Export</button>
+      <button id="btn-scan" class="main">Scan<span class="long">&nbsp;your project</span></button>
+    </div>
+    <div id="menu" class="menu" hidden>
+      <button data-x="md">Report for people (.md)</button>
+      <button data-x="sarif">Findings for code scanning (.sarif)</button>
+      <button data-x="json">Full results (.json)</button>
+      <button data-x="config">Standards and accepted risks (.json)</button>
+      <button data-x="copy">Copy the report</button>
+    </div>
+  </div>
+  <nav class="wrap scroll" aria-label="Sections">
+    <a href="#overview">Overview</a><a href="#findings">Findings</a><a href="#flows">Flow map</a><a href="#architecture">Architecture review</a><a href="#latest">Latest from AWS</a><a href="#rules">Rules</a><a href="#standards">Standards</a>
+  </nav>
+</header>
+<div id="source" class="wrap source"></div>
+<main id="main" class="wrap" tabindex="-1"><h1>Amazon Connect code review</h1><p>Loading the sample project.</p></main>
+<footer class="wrap"><p>Files are read in this browser and are not sent anywhere. This tool finds known patterns. It does not replace a security review, a penetration test or legal advice on HIPAA.</p></footer>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <h2 id="dlg-t">Scan your project</h2>
+  <p>Choose the whole repo folder, or any part of it. The files stay in this browser.</p>
+  <div id="drop" class="drop">
+    <p><strong>Drop a folder, files or a .zip here</strong></p>
+    <div class="row">
+      <label class="btn main" for="in-dir">Choose a folder</label><input id="in-dir" type="file" webkitdirectory multiple class="vh">
+      <label class="btn quiet" for="in-files">Choose files</label><input id="in-files" type="file" multiple class="vh">
+    </div>
+  </div>
+  <ul class="types">
+    <li><b>Contact flows</b> exported JSON or .tftpl</li><li><b>Terraform</b> .tf files</li><li><b>Lambda</b> Python, JavaScript, TypeScript</li>
+    <li><b>Chat widget</b> HTML, JS, React</li><li><b>Logs</b> CloudWatch text, CSV or JSON lines</li><li><b>Diagrams</b> Mermaid, PlantUML, uncompressed draw.io</li>
+  </ul>
+  <details><summary>Paste one file</summary>
+    <label for="p-name">File name, with its ending</label><input id="p-name" value="flow.json" autocomplete="off">
+    <label for="p-text">Contents</label><textarea id="p-text" rows="6" spellcheck="false"></textarea>
+    <button id="p-go" class="main">Scan this file</button>
+  </details>
+  <p id="dlg-msg" role="status"></p>
+  <button id="dlg-x" class="quiet">Close</button>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app/app.js"></script>
+</body>
+</html>

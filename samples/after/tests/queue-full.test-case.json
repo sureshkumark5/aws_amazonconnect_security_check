@@ -1,0 +1,1 @@
+{ "name": "Queue full shows the phone number", "overrides": [{ "Type": "OverrideSystemBehavior", "Action": "TransferContactToQueue", "Error": "QueueAtCapacity" }] }

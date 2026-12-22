@@ -1,0 +1,227 @@
+{
+  "Version": "2019-10-30",
+  "StartAction": "welcome",
+  "Metadata": {
+    "name": "master-chat-flow"
+  },
+  "Actions": [
+    {
+      "Identifier": "welcome",
+      "Type": "MessageParticipant",
+      "Parameters": {
+        "Text": "Welcome to Harbor Health chat."
+      },
+      "Transitions": {
+        "NextAction": "get-config",
+        "Errors": [
+          {
+            "NextAction": "end",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "get-config",
+      "Type": "InvokeLambdaFunction",
+      "Parameters": {
+        "LambdaFunctionARN": "arn:aws:lambda:us-east-1:111122223333:function:queue-resolver",
+        "InvocationTimeLimitSeconds": "8",
+        "ResponseValidation": {
+          "ResponseType": "STRING_MAP"
+        }
+      },
+      "Transitions": {
+        "NextAction": "get-hours",
+        "Errors": [
+          {
+            "NextAction": "end",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "get-hours",
+      "Type": "InvokeLambdaFunction",
+      "Parameters": {
+        "LambdaFunctionARN": "arn:aws:lambda:us-east-1:111122223333:function:hours-resolver",
+        "InvocationTimeLimitSeconds": "8",
+        "ResponseValidation": {
+          "ResponseType": "STRING_MAP"
+        }
+      },
+      "Transitions": {
+        "NextAction": "get-wait-time",
+        "Errors": [
+          {
+            "NextAction": "end",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "get-wait-time",
+      "Type": "InvokeLambdaFunction",
+      "Parameters": {
+        "LambdaFunctionARN": "arn:aws:lambda:us-east-1:111122223333:function:wait-time-resolver",
+        "InvocationTimeLimitSeconds": "12",
+        "ResponseValidation": {
+          "ResponseType": "STRING_MAP"
+        }
+      },
+      "Transitions": {
+        "NextAction": "save-member",
+        "Errors": [],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "save-member",
+      "Type": "UpdateContactAttributes",
+      "Parameters": {
+        "Attributes": {
+          "memberId": "$.External.memberId",
+          "dateOfBirth": "$.External.dob",
+          "line_of_business": "$.External.lob"
+        },
+        "TargetContact": "Current"
+      },
+      "Transitions": {
+        "NextAction": "ask-bot",
+        "Errors": [
+          {
+            "NextAction": "ask-bot",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "ask-bot",
+      "Type": "ConnectParticipantWithLexBot",
+      "Parameters": {
+        "Text": "How can I help today?",
+        "LexBot": {
+          "Name": "HarborHelper",
+          "Region": "us-east-1",
+          "Alias": "prod"
+        }
+      },
+      "Transitions": {
+        "NextAction": "route-by-intent",
+        "Errors": [
+          {
+            "NextAction": "ask-bot",
+            "ErrorType": "NoMatchingError"
+          },
+          {
+            "NextAction": "route-by-intent",
+            "ErrorType": "NoMatchingCondition"
+          }
+        ],
+        "Conditions": [
+          {
+            "NextAction": "route-by-intent",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "Agent"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "route-by-intent",
+      "Type": "Compare",
+      "Parameters": {
+        "ComparisonValue": "$.External.queues[0]"
+      },
+      "Transitions": {
+        "Errors": [],
+        "Conditions": [
+          {
+            "NextAction": "set-queue",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "claims"
+              ]
+            }
+          },
+          {
+            "NextAction": "set-queue",
+            "Condition": {
+              "Operator": "Equals",
+              "Operands": [
+                "benefits"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "Identifier": "set-queue",
+      "Type": "UpdateContactTargetQueue",
+      "Parameters": {
+        "QueueId": "$.External.queueArn"
+      },
+      "Transitions": {
+        "NextAction": "transfer",
+        "Errors": [
+          {
+            "NextAction": "transfer",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "transfer",
+      "Type": "TransferContactToQueue",
+      "Parameters": {},
+      "Transitions": {
+        "Errors": [
+          {
+            "NextAction": "end",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "voice-check",
+      "Type": "CheckVoiceId",
+      "Parameters": {},
+      "Transitions": {
+        "NextAction": "transfer",
+        "Errors": [
+          {
+            "NextAction": "transfer",
+            "ErrorType": "NoMatchingError"
+          }
+        ],
+        "Conditions": []
+      }
+    },
+    {
+      "Identifier": "end",
+      "Type": "DisconnectParticipant",
+      "Parameters": {},
+      "Transitions": {
+        "Errors": [],
+        "Conditions": []
+      }
+    }
+  ]
+}

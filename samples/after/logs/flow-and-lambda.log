@@ -1,0 +1,4 @@
+{"ContactId":"22222222-aaaa-4bbb-8ccc-000000000001","ContactFlowName":"master-chat-flow","ContactFlowModuleType":"InvokeExternalResource","Timestamp":"2026-12-21T14:02:11.104Z","Parameters":{"FunctionArn":"queue-resolver","TimeLimit":"4000"},"ExternalResults":{"lobCode":"claims","routeReason":"CONFIG"}}
+REPORT RequestId: 9a1	Duration: 41.20 ms	Billed Duration: 42 ms	Memory Size: 512 MB	Max Memory Used: 92 MB	Init Duration: 410.02 ms
+REPORT RequestId: 9a2	Duration: 12.71 ms	Billed Duration: 13 ms	Memory Size: 512 MB	Max Memory Used: 92 MB
+REPORT RequestId: 9a3	Duration: 11.94 ms	Billed Duration: 12 ms	Memory Size: 512 MB	Max Memory Used: 92 MB

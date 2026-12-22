@@ -1,0 +1,23 @@
+# Copy to .github/workflows/connect-check.yml in the repo you want to check.
+# It stops a pull request that has an open critical finding, and saves the reports.
+name: Connect security check
+on: pull_request
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { path: project }
+      - uses: actions/checkout@v7
+        with:
+          repository: sureshkumark5/aws_amazonconnect_security_check
+          # For real use, copy the tool into your organization and pin a commit here.
+          ref: main
+          path: checker
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: node checker/cli/scan.mjs project --out reports --fail-on critical
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: { name: connect-review, path: reports }

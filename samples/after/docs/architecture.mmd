@@ -1,0 +1,12 @@
+flowchart LR
+  Member --> Widget[Chat widget]
+  Widget --> WAF[WAF rate rule]
+  WAF --> API[API Gateway, JWT sign-in]
+  API --> Token[Chat token Lambda]
+  Token --> Connect[Amazon Connect us-east-1]
+  Connect -. Global Resiliency .-> Standby[Amazon Connect us-west-2]
+  Connect --> Resolver[Queue resolver Lambda]
+  Resolver --> DDB[(DynamoDB global table)]
+  Resolver -. on failure .-> Default[Default queue]
+  Connect --> Agents
+  Connect --> CW[CloudWatch alarms]
