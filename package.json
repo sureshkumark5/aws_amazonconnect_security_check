@@ -11,6 +11,7 @@
     "samples": "node scripts/make-sample-flows.mjs && node scripts/build-samples.mjs",
     "docs": "node scripts/build-docs.mjs",
     "scan": "node cli/scan.mjs",
-    "start": "python3 -m http.server 8080"
+    "start": "node scripts/serve.mjs",
+    "share": "node scripts/serve.mjs --share"
   }
 }

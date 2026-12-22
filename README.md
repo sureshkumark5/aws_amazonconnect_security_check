@@ -6,7 +6,14 @@ A web app and command-line tool that reviews Amazon Connect projects. It reads c
 
 ## Use it
 
-**In a browser:** open the published page, or run `npm start` and go to http://localhost:8080. Choose **Scan your project** and pick a repo folder, some files or a .zip.
+**In a browser:** open the published page, or run it yourself with Node 22 or later:
+
+```sh
+npm start        # this PC only, http://localhost:8080
+npm run share    # also open to your office network
+```
+
+There is nothing to install and it works without internet access (only the font changes). Everyone's files are read in their own browser and are not sent to the PC that runs it. Choose **Scan your project** and pick a repo folder, some files or a .zip.
 
 **On the command line or in a pipeline** (Node 22 or later, nothing to install):
 

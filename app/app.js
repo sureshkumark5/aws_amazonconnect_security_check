@@ -140,7 +140,11 @@ async function save(filename, data, type) {
   if (dl) { try { await dl.save({ filename, data }); } catch { toast('The file was not saved.'); } return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
 }
-async function copy(t) { try { await navigator.clipboard.writeText(t); toast('Copied.'); } catch { toast('Copying is blocked in this browser.'); } }
+async function copy(t) {
+  try { await navigator.clipboard.writeText(t); return toast('Copied.'); } catch { /* plain http address: use the older way */ }
+  const x = document.createElement('textarea'); x.value = t; x.className = 'vh'; document.body.append(x); x.select();
+  const ok = document.execCommand('copy'); x.remove(); toast(ok ? 'Copied.' : 'Copying is blocked in this browser.');
+}
 const OUT = {
   md: () => save(`connect-review-${today}.md`, toMarkdown(R, project(), S.review), 'text/markdown'),
   sarif: () => save(`connect-review-${today}.sarif`, toSarif(R), 'application/json'),
