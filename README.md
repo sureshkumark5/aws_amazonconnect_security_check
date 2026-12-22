@@ -4,9 +4,13 @@ A web app and command-line tool that reviews Amazon Connect projects. It reads c
 
 **Your code stays on your machine.** The web app has no server, and its content security policy blocks requests from the page's code.
 
+**New here? Read the [user guide](docs/USER_GUIDE.md).** To present it, use the [ten-minute demo](docs/DEMO.md).
+
+![The overview of a sample project, with the verdict, the score and a bar for each quality area](docs/images/overview.png)
+
 ## Use it
 
-**In a browser:** open the published page, or run it yourself with Node 22 or later:
+**In a browser:** run it with Node 22 or later:
 
 ```sh
 npm start        # this PC only, http://localhost:8080

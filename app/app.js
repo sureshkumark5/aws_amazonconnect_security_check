@@ -1,5 +1,5 @@
 import { scan, readConfig, cleanConfig, DEFAULTS, CONFIG_FILE, DIMS, SEV, BASIS, RULES, ruleById, REVIEW } from '../engine/index.js';
-import { RELEASES, EOL, CONFLICTS } from '../engine/data.js';
+import { RELEASES, EOL, CONFLICTS, DATA_AS_OF } from '../engine/data.js';
 import { GATE, toMarkdown, toJson, toSarif } from '../engine/report.js';
 import { BEFORE, AFTER } from './samples.js';
 import { fromInput, fromDrop } from './intake.js';
@@ -87,7 +87,7 @@ V.architecture = () => {
 V.latest = () => {
   const st = id => (R.results.find(r => r.id === id) || {}).status === 'fail', t = +new Date(today), left = s => Math.round((new Date(s) - t) / 864e5);
   const hits = RELEASES.filter(r => r.rule && st(r.rule)).length;
-  return `<h1>Latest from AWS</h1><p>${hits ? `This project uses the older way for ${hits} of these ${RELEASES.length} changes. ` : ''}Checked on 22 December 2026. AWS changes often, so open the source before you decide.</p>
+  return `<h1>Latest from AWS</h1><p>${hits ? `This project uses the older way for ${hits} of these ${RELEASES.length} changes. ` : ''}Checked on ${day(DATA_AS_OF)}. AWS changes often, so open the source before you decide.</p>
   <section><h2>Newer ways to do it</h2>${RELEASES.map(r => `<div class="rel"><div class="soft">${r.month ? month(r.d) : day(r.d)}</div><div><h3>${esc(r.t)}</h3><p>Before: ${esc(r.was)}</p>${r.rule && st(r.rule) ? `<a href="#findings" data-rule="${r.rule}">Older way found in this project</a>` : ''}</div><div><p class="now">${esc(r.now)}</p>${link(r.src)}${r.note ? ` <span class="soft">${esc(r.note)}</span>` : ''}</div></div>`).join('')}</section>
   <section><h2>End of support</h2><table class="stack"><thead><tr><th>Service or runtime</th><th>Date</th><th>Status</th><th>Move to</th></tr></thead><tbody>${EOL.map(e => { const n = left(e.d); return `<tr><td>${esc(e.t)}${e.rule && R.findings.some(f => f.rule === e.rule && isOpen(f) && inUse(e, f)) ? ' <span class="pill critical">In this project</span>' : ''}</td><td>${day(e.d)}</td><td>${n <= 0 ? 'Ended' : `${n} days left`}</td><td>${esc(e.to)} ${link(e.src)}</td></tr>`; }).join('')}</tbody></table></section>
   <section><h2>Where AWS pages disagree</h2><p>Do not treat these numbers as settled.</p>${CONFLICTS.map(c => `<div class="rel"><div></div><div><h3>${esc(c.t)}</h3><p>${esc(c.a)}</p><p>${esc(c.b)}</p></div><div><p class="now">${esc(c.use)}</p>${c.src.map((s, i) => link(s, 'Source ' + (i + 1))).join(' ')}</div></div>`).join('')}</section>`;
